@@ -24,7 +24,11 @@ button:hover{filter:brightness(.96)}.hint{font-size:13px;color:var(--muted);marg
 .shape-card h3{margin:4px 0 12px}.shape-card p{color:var(--muted);font-size:14px;margin:10px 0 0}
 svg{width:100%;height:230px;max-width:360px}.formula{margin-top:20px;padding:16px;border-radius:14px;background:#f8fafc;line-height:1.8}.formula b{color:var(--green)}
 .actions{display:flex;gap:10px;flex-wrap:wrap}.actions button{margin-top:12px}.secondary{background:#e8f2eb;color:#086238}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 28px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 28px;line-height:1.8}
+.site-footer{margin-top:14px;padding:15px 12px;background:#f1f6fa;border-top:1px solid #e2e8f0;color:#64748b;font-size:12px}
+.site-footer a{color:#245477;text-decoration:none;font-weight:700}
+.site-footer a:hover{text-decoration:underline}
+.footer-separator{padding:0 7px;color:#94a3b8}
 @media(max-width:700px){.results{grid-template-columns:1fr}.visuals{grid-template-columns:1fr}.inputrow{grid-template-columns:1fr}header{padding-bottom:50px}.panel{padding:18px}}
 @media print{body{background:white}header{padding:15px}main{margin:10px auto}.panel{box-shadow:none;border:1px solid #ddd}button,.actions{display:none}footer{padding-top:15px}}
 </style>
@@ -87,7 +91,16 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 28px}
   </div>
 </section>
 </main>
-<footer>Hasil merupakan perhitungan matematis menggunakan π = 3,141592653589793. Pembulatan tampilan hingga 4 angka desimal.</footer>
+<footer>
+  <div>Hasil merupakan perhitungan matematis menggunakan π = 3,141592653589793. Pembulatan tampilan hingga 4 angka desimal.</div>
+  <div class="site-footer">
+    Developed with 💕 by <a href="https://kalkulatorluaslingkaranpersegi.vercel.app/#" target="_blank" rel="noopener">Putu Satya</a>
+    <span class="footer-separator">·</span>
+    <a href="https://kalkulatorluaslingkaranpersegi.vercel.app/#" target="_blank" rel="noopener">Privacy Policy</a>
+    <span class="footer-separator">·</span>
+    <a href="https://kalkulatorluaslingkaranpersegi.vercel.app/#" target="_blank" rel="noopener">Terms of Service</a>
+  </div>
+</footer>
 <script>
 const $ = id => document.getElementById(id);
 const fmt = (n,d=4) => n.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
