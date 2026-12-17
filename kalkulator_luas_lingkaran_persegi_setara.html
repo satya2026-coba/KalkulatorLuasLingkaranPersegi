@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator Luas Lingkaran & Persegi Setara</title>
+<style>
+:root{--green:#08783e;--green2:#16a34a;--orange:#f28a08;--ink:#17212b;--muted:#64748b;--bg:#f3f7f4}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:linear-gradient(135deg,#edf8f0,#f7fafc);color:var(--ink)}
+header{background:linear-gradient(110deg,#075b32,#0b8b4a);color:white;padding:30px 20px 56px;text-align:center}
+header h1{margin:0 0 8px;font-size:clamp(23px,4vw,34px)}header p{margin:0;color:#e4f6e9}
+main{max-width:1050px;margin:-30px auto 40px;padding:0 18px}
+.panel{background:white;border-radius:20px;padding:24px;box-shadow:0 12px 35px #153b2514}
+.inputrow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+label{display:block;font-weight:700;margin-bottom:8px}.field{width:100%;padding:14px;border:1px solid #cbd5e1;border-radius:11px;font-size:18px;outline-color:var(--green)}
+select{padding:14px;border:1px solid #cbd5e1;border-radius:11px;background:white;font-size:16px}
+button{border:0;border-radius:11px;background:var(--orange);color:white;font-size:16px;font-weight:800;padding:15px 22px;cursor:pointer;margin-top:16px}
+button:hover{filter:brightness(.96)}.hint{font-size:13px;color:var(--muted);margin-top:8px}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.metric{background:#f1f8f2;border:1px solid #d8eadc;border-radius:15px;padding:17px}.metric.orange{background:#fff7e9;border-color:#f8e4bd}
+.metric span{display:block;color:var(--muted);font-size:13px;font-weight:700;margin-bottom:7px}.metric strong{font-size:clamp(20px,3vw,27px);color:var(--green);overflow-wrap:anywhere}.metric.orange strong{color:#b96500}
+.visuals{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.shape-card{border:1px solid #e2e8f0;border-radius:16px;padding:16px;text-align:center;min-width:0}
+.shape-card h3{margin:4px 0 12px}.shape-card p{color:var(--muted);font-size:14px;margin:10px 0 0}
+svg{width:100%;height:230px;max-width:360px}.formula{margin-top:20px;padding:16px;border-radius:14px;background:#f8fafc;line-height:1.8}.formula b{color:var(--green)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.actions button{margin-top:12px}.secondary{background:#e8f2eb;color:#086238}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 28px}
+@media(max-width:700px){.results{grid-template-columns:1fr}.visuals{grid-template-columns:1fr}.inputrow{grid-template-columns:1fr}header{padding-bottom:50px}.panel{padding:18px}}
+@media print{body{background:white}header{padding:15px}main{margin:10px auto}.panel{box-shadow:none;border:1px solid #ddd}button,.actions{display:none}footer{padding-top:15px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Kalkulator Luas Lingkaran & Persegi Setara</h1>
+  <p>Hitung ukuran persegi yang memiliki luas sama dengan lingkaran</p>
+</header>
+<main>
+<section class="panel">
+  <label for="diameter">Masukkan diameter lingkaran</label>
+  <div class="inputrow">
+    <input class="field" id="diameter" type="number" min="0" step="any" value="1" placeholder="Contoh: 1">
+    <select id="unit" aria-label="Satuan diameter">
+      <option value="m">Meter (m)</option><option value="cm">Sentimeter (cm)</option><option value="mm">Milimeter (mm)</option>
+    </select>
+  </div>
+  <div class="hint">Nilai diameter harus lebih besar dari 0. Hasil akan ditampilkan dalam meter dan sentimeter.</div>
+  <button onclick="calculate()">Hitung Luas Setara</button>
+  <div id="error" role="alert" style="color:#b91c1c;margin-top:10px"></div>
+  <div class="results" aria-live="polite">
+    <div class="metric"><span>LUAS LINGKARAN</span><strong id="area">0,7854 m²</strong></div>
+    <div class="metric orange"><span>PANJANG PERSEGI</span><strong id="side1">0,8862 m</strong></div>
+    <div class="metric orange"><span>LEBAR PERSEGI</span><strong id="side2">0,8862 m</strong></div>
+  </div>
+  <div class="visuals">
+    <div class="shape-card">
+      <h3>Lingkaran</h3>
+      <svg viewBox="0 0 320 230" role="img" aria-label="Ilustrasi lingkaran dengan garis diameter">
+        <circle cx="160" cy="112" r="82" fill="#b9e1fa" stroke="#14518b" stroke-width="4"/>
+        <line x1="78" y1="112" x2="242" y2="112" stroke="#17212b" stroke-width="2.5" stroke-dasharray="7 5"/>
+        <path d="M78 112l10 -6v12zM242 112l-10 -6v12z" fill="#17212b"/>
+        <text x="160" y="99" text-anchor="middle" font-size="14" font-weight="700" fill="#17212b" id="diameterLabel">Ø 1,00 m</text>
+        <text x="160" y="216" text-anchor="middle" font-size="13" fill="#475569">Luas = π × r²</text>
+      </svg>
+      <p id="circleInfo">Diameter 1,00 m • Jari-jari 0,50 m</p>
+    </div>
+    <div class="shape-card">
+      <h3>Persegi dengan luas setara</h3>
+      <svg viewBox="0 0 320 230" role="img" aria-label="Ilustrasi persegi dengan sisi sama panjang">
+        <rect x="78" y="30" width="164" height="164" fill="#d7f5c7" stroke="#16803c" stroke-width="4"/>
+        <text x="160" y="112" text-anchor="middle" font-size="16" font-weight="800" fill="#14532d">LUAS</text>
+        <text x="160" y="135" text-anchor="middle" font-size="15" font-weight="800" fill="#14532d" id="squareArea">0,7854 m²</text>
+        <text x="160" y="216" text-anchor="middle" font-size="13" fill="#475569" id="sideLabel">Sisi 0,8862 m</text>
+      </svg>
+      <p id="squareInfo">Panjang = Lebar = 0,8862 m</p>
+    </div>
+  </div>
+  <div class="formula">
+    <b>Rumus perhitungan</b><br>
+    Jari-jari = Diameter ÷ 2<br>
+    Luas lingkaran = π × jari-jari²<br>
+    Sisi persegi = √Luas lingkaran<br>
+    <span id="calculation">π × (0,50 m)² = 0,7854 m²; √0,7854 = 0,8862 m</span>
+  </div>
+  <div class="actions">
+    <button class="secondary" onclick="window.print()">Cetak / Simpan PDF</button>
+    <button class="secondary" onclick="resetCalc()">Reset</button>
+  </div>
+</section>
+</main>
+<footer>Hasil merupakan perhitungan matematis menggunakan π = 3,141592653589793. Pembulatan tampilan hingga 4 angka desimal.</footer>
+<script>
+const $ = id => document.getElementById(id);
+const fmt = (n,d=4) => n.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
+function calculate(){
+  const raw=Number($('diameter').value), unit=$('unit').value;
+  $('error').textContent='';
+  if(!Number.isFinite(raw)||raw<=0){$('error').textContent='Masukkan diameter berupa angka yang lebih besar dari 0.';return;}
+  const diameterM=raw*(unit==='m'?1:unit==='cm'?0.01:0.001);
+  const radius=diameterM/2, area=Math.PI*radius*radius, side=Math.sqrt(area);
+  $('area').textContent=fmt(area)+' m²';
+  $('side1').textContent=fmt(side)+' m';
+  $('side2').textContent=fmt(side)+' m';
+  $('diameterLabel').textContent='Ø '+fmt(diameterM,2)+' m';
+  $('circleInfo').textContent='Diameter '+fmt(diameterM,4)+' m • Jari-jari '+fmt(radius,4)+' m';
+  $('squareArea').textContent=fmt(area)+' m²';
+  $('sideLabel').textContent='Sisi '+fmt(side,4)+' m';
+  $('squareInfo').textContent='Panjang = Lebar = '+fmt(side,4)+' m ('+fmt(side*100,2)+' cm)';
+  $('calculation').textContent='π × ('+fmt(radius,4)+' m)² = '+fmt(area)+' m²; √'+fmt(area)+' = '+fmt(side)+' m';
+}
+function resetCalc(){$('diameter').value='1';$('unit').value='m';calculate();}
+$('diameter').addEventListener('keydown',e=>{if(e.key==='Enter')calculate()});
+$('unit').addEventListener('change',calculate);
+calculate();
+</script>
+</body>
+</html>
